@@ -39,6 +39,4 @@ def list_skills(
         typer.echo(f"  {name:<{col_name}} {s.description}")
 
     typer.echo("\n  Use with: eidos summarize <src> --skill NAME")
-    typer.echo(
-        "  Session skills are used automatically by their commands (study, quiz, export).\n"
-    )
+    typer.echo("  Session skills are used automatically by their commands (study, quiz, export).\n")
