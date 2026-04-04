@@ -31,6 +31,14 @@ A CLI tool that transforms PDF documents into structured Markdown summaries usin
 
 ---
 
+## Screenshots
+
+![Eidos interface demo](screenshots/demo1.png)
+
+![Eidos Anki demo](screenshots/demo2.png)
+
+---
+
 ## Requirements
 
 - Python 3.10+
