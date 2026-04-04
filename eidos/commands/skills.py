@@ -40,5 +40,5 @@ def list_skills(
 
     typer.echo("\n  Use with: eidos summarize <src> --skill NAME")
     typer.echo(
-        "  Session skills are used automatically by their commands (study, evaluate-me, export).\n"
+        "  Session skills are used automatically by their commands (study, quiz, export).\n"
     )

@@ -23,7 +23,7 @@ def test_root_help(runner):
 
 def test_root_lists_commands(runner):
     result = runner.invoke(app, ["--help"])
-    for cmd in ("summarize", "status", "study", "evaluate-me", "skills", "models"):
+    for cmd in ("summarize", "status", "study", "quiz", "skills", "models"):
         assert cmd in result.output
 
 
@@ -304,7 +304,7 @@ def test_models_list_uses_configured_ollama_base_url(runner):
     mock_client.assert_called_once_with(host="http://localhost:11434")
 
 
-# ── study / evaluate-me (smoke tests) ────────────────────────────────────────
+# ── study / quiz (smoke tests) ───────────────────────────────────────────────
 
 
 def test_study_help(runner):
@@ -313,7 +313,12 @@ def test_study_help(runner):
     assert "study" in result.output.lower()
 
 
-def test_evaluate_me_help(runner):
+def test_quiz_help(runner):
+    result = runner.invoke(app, ["quiz", "--help"])
+    assert result.exit_code == 0
+
+
+def test_evaluate_me_alias_help(runner):
     result = runner.invoke(app, ["evaluate-me", "--help"])
     assert result.exit_code == 0
 
@@ -324,7 +329,13 @@ def test_study_fails_on_missing_directory(runner, tmp_path):
     assert result.exit_code != 0
 
 
-def test_evaluate_me_fails_on_missing_directory(runner, tmp_path):
+def test_quiz_fails_on_missing_directory(runner, tmp_path):
+    nonexistent = tmp_path / "does_not_exist"
+    result = runner.invoke(app, ["quiz", str(nonexistent)])
+    assert result.exit_code != 0
+
+
+def test_evaluate_me_alias_still_works(runner, tmp_path):
     nonexistent = tmp_path / "does_not_exist"
     result = runner.invoke(app, ["evaluate-me", str(nonexistent)])
     assert result.exit_code != 0

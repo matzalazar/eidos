@@ -147,7 +147,7 @@ CATALOG: dict[str, Skill] = {
 
 DEFAULT = "academic"
 
-# Skills used by session commands (tutor, evaluate-me, export anki).
+# Skills used by session commands (tutor, quiz, export anki).
 # Excluded from the summarization skills listing.
 SESSION_SKILLS: set[str] = {"tutor", "evaluator", "anki"}
 

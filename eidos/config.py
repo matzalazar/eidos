@@ -40,7 +40,9 @@ class Settings(BaseSettings):
     @classmethod
     def lang_supported(cls, v: object) -> str:
         normalized = str(v).strip().lower()
-        return normalized if normalized in SUPPORTED_LANGS else "en"
+        if normalized not in SUPPORTED_LANGS:
+            raise ValueError(f"DEFAULT_LANG must be one of {list(SUPPORTED_LANGS)}, got: {v!r}")
+        return normalized
 
     @field_validator("default_mode", mode="before")
     @classmethod

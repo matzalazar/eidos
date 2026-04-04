@@ -99,7 +99,8 @@ app.command(rich_help_panel="Summarize")(summarize)
 
 # ── Study & Review ────────────────────────────────────────────────────────────
 app.command(rich_help_panel="Study & Review")(tutor)
-app.command("evaluate-me", rich_help_panel="Study & Review")(evaluate)
+app.command("quiz", rich_help_panel="Study & Review")(evaluate)
+app.command("evaluate-me", hidden=True)(evaluate)
 app.add_typer(study_app, rich_help_panel="Study & Review")
 
 # ── Export ────────────────────────────────────────────────────────────────────

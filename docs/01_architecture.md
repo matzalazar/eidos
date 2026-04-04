@@ -36,7 +36,7 @@ PDFProcessor.extract_pages()     extract per-page text
 In cloud mode, the maximum output length for each chunk summary and the final combined
 summary is capped by `OPENROUTER_MAX_TOKENS`. If results look cut off, increase it.
 
-### Interactive (tutor / evaluate-me)
+### Interactive (tutor / quiz)
 
 ```
 .md file(s)
@@ -87,7 +87,7 @@ eidos/
     │                   commands. Handles file picking and frontmatter stripping.
     ├── summarize.py    eidos summarize
     ├── tutor.py        eidos tutor
-    ├── evaluate.py     eidos evaluate-me
+    ├── evaluate.py     eidos quiz
     ├── study.py        eidos study anki
     ├── export.py       eidos export
     ├── status.py       eidos status
@@ -107,7 +107,7 @@ panel label. The registration order determines the order of panels in `eidos --h
 | Panel | Commands |
 |---|---|
 | Summarize | `summarize` |
-| Study & Review | `tutor`, `evaluate-me`, `study anki` |
+| Study & Review | `tutor`, `quiz`, `study anki` |
 | Export | `export` |
 | Info | `status`, `skills list` |
 | Settings | `auth`, `config`, `models` / `models list` |

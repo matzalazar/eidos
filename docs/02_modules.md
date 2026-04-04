@@ -276,7 +276,7 @@ Built-in skill definitions and the registry used by the rest of the application.
 | Name | Used by |
 |---|---|
 | `tutor` | `eidos tutor` |
-| `evaluator` | `eidos evaluate-me` |
+| `evaluator` | `eidos quiz` |
 | `anki` | `eidos export` |
 
 **Registry API:**
@@ -293,7 +293,7 @@ catalog.SESSION_SKILLS    # {"tutor", "evaluator", "anki"}
 
 **`_load_session_content(source, lang, settings) -> tuple[str, str]`**
 
-Shared loader for interactive commands (`tutor`, `evaluate-me`). Handles:
+Shared loader for interactive commands (`tutor`, `quiz`). Handles:
 
 - Interactive source path selection if `source` is None
 - Directory browsing with numbered file picker

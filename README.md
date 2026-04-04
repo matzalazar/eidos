@@ -74,7 +74,7 @@ eidos summarize ./papers/ --mode cloud --skill academic --tags physics,exam
 eidos tutor ./notes/
 
 # Get quizzed on your notes
-eidos evaluate-me ./notes/
+eidos quiz ./notes/
 
 # Generate Anki flashcards and review them
 eidos export ./notes/ --output cards.csv
@@ -141,18 +141,20 @@ eidos tutor ./notes/
 
 ---
 
-### `evaluate-me`
+### `quiz`
 
 Starts a scored quiz session. The model asks questions one at a time based on your notes, evaluates each answer, and tracks a running score. Type `fin` to receive a final report with overall score and topics to review.
 
 ```
-eidos evaluate-me [source] [--verbose]
+eidos quiz [source] [--verbose]
 ```
 
 ```bash
-eidos evaluate-me ./notes/thermodynamics.md
-eidos evaluate-me ./notes/
+eidos quiz ./notes/thermodynamics.md
+eidos quiz ./notes/
 ```
+
+> Compatibility alias: `eidos evaluate-me` is still supported.
 
 ---
 
@@ -257,6 +259,18 @@ eidos config
 ## Configuration
 
 All settings are read from `.env` at startup. Each can be overridden per-command with flags.
+
+Invalid `DEFAULT_LANG` values now fail fast at startup. Use only `en` or `es`.
+
+---
+
+## Sample data attribution
+
+The example input/output files in this repository were generated from:
+
+- MIT OpenCourseWare, **6.867 Machine Learning** (Fall 2006, Graduate)
+- Lecture 5 PDF: *Linear regression, estimator bias and variance, active learning*
+- Source: <https://ocw.mit.edu/courses/6-867-machine-learning-fall-2006/pages/lecture-notes/>
 
 | Variable | Default | Description |
 |----------|---------|-------------|
