@@ -1,0 +1,10 @@
+What is the fundamental prediction equation in linear regression?;θᵀx + θ₀
+What distribution describes the response variable in linear regression?;Normally distributed (Gaussian)
+How are linear regression parameters typically estimated?;By maximizing conditional likelihood and minimizing mean squared error
+What is the closed-form solution for parameter estimation in linear regression?;[θ̂, θ̂₀] = (XᵀX)⁻¹Xᵀy
+What is the purpose of regularization in linear regression?;To prevent overfitting and prefer smaller parameter values
+What does Ridge Regression add to the standard linear regression approach?;A regularization term λ(θ₀² + Σθⱼ²) to control model complexity
+What is the key goal of active learning in linear regression?;Strategically select input points to minimize estimation error with fewer examples
+How is noise variance estimated in linear regression?;σ̂² = (1/n) Σ(yₜ - θ̂ᵀxₜ - θ̂₀)²
+What statistical property ensures reliable parameter estimates?;Unbiased estimates where E{θ̂|X} = θ*
+What is the probabilistic representation of linear regression?;P(y|x, θ, θ₀) = N(y; θᵀx + θ₀, σ²)

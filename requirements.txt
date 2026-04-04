@@ -1,0 +1,8 @@
+loguru>=0.7.2
+ollama
+openai>=1.0.0
+pypdf
+pydantic-settings>=2.0
+python-dotenv
+pyyaml
+typer>=0.12.0
